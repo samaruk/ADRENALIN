@@ -21,6 +21,7 @@ import java.util.ArrayList;
 
 import bd.com.ADRENALIN.R;
 import bd.com.ADRENALIN.util.ContentUi;
+import bd.com.ADRENALIN.util.SystemBars;
 
 /** Photos full screen (About Us gallery, notice images): swipe between them, tap the cross to close. */
 public class PhotoViewerActivity extends AppCompatActivity {
@@ -61,6 +62,7 @@ public class PhotoViewerActivity extends AppCompatActivity {
         int size = ContentUi.dp(this, 56);
         root.addView(close, new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.RIGHT));
         setContentView(root);
+        SystemBars.fitScreen(this);
 
         pager.setAdapter(new PagerAdapter() {
             @Override

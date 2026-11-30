@@ -1,9 +1,9 @@
 package bd.com.ADRENALIN.view.adapter;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Context;
 import android.graphics.Bitmap;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -45,7 +45,7 @@ public class UploadedImageRecyclerViewAdapter extends RecyclerView.Adapter<Uploa
         //model.width=viewHolder.width;
         //model.btnProgress=viewHolder.btnProgress;
         viewHolder.img.setImageBitmap((model.bitmap));
-        Log.e("SamarukWebSocket","Width : "+model.width);
+        LOG.e("SamarukWebSocket","Width : "+model.width);
     }
 
     @Override
@@ -64,7 +64,7 @@ public class UploadedImageRecyclerViewAdapter extends RecyclerView.Adapter<Uploa
         public ViewHolder(View view) {
             super(view);
             ButterKnife.bind(this, view);
-            Log.e("SamarukWebSocket","ViewHolder  ");
+            LOG.e("SamarukWebSocket","ViewHolder  ");
             width=view.getWidth();
         }
     }

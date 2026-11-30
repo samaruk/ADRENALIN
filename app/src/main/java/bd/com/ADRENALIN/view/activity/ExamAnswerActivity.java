@@ -1,12 +1,12 @@
 package bd.com.ADRENALIN.view.activity;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.widget.Toolbar;
-import android.util.Log;
 
 import com.google.gson.Gson;
 
@@ -76,7 +76,7 @@ public class ExamAnswerActivity extends BaseActivity {
                         public void onResponse(Call<List<Question>> call, Response<List<Question>> response) {
                             List<Question> questionList = response.body();
                             //LOG.e(TAG, questionList.toString());
-                            Log.e("SamarukWebSocket","getExamQuestionFromAPI Size :-   "+questionList.size());
+                            LOG.e("SamarukWebSocket","getExamQuestionFromAPI Size :-   "+questionList.size());
                             if (questionList != null && !questionList.isEmpty())
                                 setDataToAdapter(questionList,categoryId);
                         }
@@ -87,7 +87,7 @@ public class ExamAnswerActivity extends BaseActivity {
                     }));
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","getExamQuestionFromAPI Exception :-   "+e.getMessage());
+            LOG.e("SamarukWebSocket","getExamQuestionFromAPI Exception :-   "+e.getMessage());
         }
 
     }
@@ -99,7 +99,7 @@ public class ExamAnswerActivity extends BaseActivity {
                     public void onResponse(Call<Exam> call, Response<Exam> response) {
                         Exam exam = response.body();
                         List<Question> questionList = exam.getQuestions();
-                        Log.e(TAG, new Gson().toJson(exam));
+                        LOG.e(TAG, new Gson().toJson(exam));
                         //exam.setCategoryId(1);
                         if (questionList != null && !questionList.isEmpty())
                             setDataToAdapter(questionList,exam.getCategoryId());
@@ -113,7 +113,7 @@ public class ExamAnswerActivity extends BaseActivity {
     }
 
     private void setDataToAdapter(List<Question> questionList,int examCategoryId) {
-        Log.e(TAG, new Gson().toJson(questionList));
+        LOG.e(TAG, new Gson().toJson(questionList));
         if (questionList != null && !questionList.isEmpty()) {
             recyclerView.setHasFixedSize(true);
             recyclerView.setLayoutManager(new LinearLayoutManager(context));

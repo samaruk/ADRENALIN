@@ -1,5 +1,6 @@
 package bd.com.ADRENALIN.view.adapter;
 
+import bd.com.ADRENALIN.util.LOG;
 /**
  * Created by iqrasys on 9/5/2017.
  */
@@ -8,8 +9,7 @@ package bd.com.ADRENALIN.view.adapter;
         import android.content.DialogInterface;
         import androidx.viewpager.widget.PagerAdapter;
         import androidx.appcompat.app.AlertDialog;
-        import android.util.Log;
-        import android.view.LayoutInflater;
+                import android.view.LayoutInflater;
         import android.view.View;
         import android.view.ViewGroup;
 
@@ -49,11 +49,11 @@ public class CustomPagerAdapter extends PagerAdapter {
                                         if(!result.IsError){
                                             list.remove(positopn);
                                             notifyDataSetChanged();
-                                            Log.e("SamarukWebSocket","onDeleteComment called  and success."+list.size());
+                                            LOG.e("SamarukWebSocket","onDeleteComment called  and success."+list.size());
                                         }else {
-                                            Log.e("SamarukWebSocket","onDeleteComment called  But Data is Null.");
-                                            Log.e("SamarukWebSocket","onDeleteComment called  But Data is Null."+result.Msg);
-                                            Log.e("SamarukWebSocket","onDeleteComment called  But Data is Null."+result.IsError);
+                                            LOG.e("SamarukWebSocket","onDeleteComment called  But Data is Null.");
+                                            LOG.e("SamarukWebSocket","onDeleteComment called  But Data is Null."+result.Msg);
+                                            LOG.e("SamarukWebSocket","onDeleteComment called  But Data is Null."+result.IsError);
                                         }
                                     }
 
@@ -92,7 +92,7 @@ public class CustomPagerAdapter extends PagerAdapter {
             }
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","showFullScreen instantiateItem "+e.getMessage());
+            LOG.e("SamarukWebSocket","showFullScreen instantiateItem "+e.getMessage());
         }
         return layout;
     }

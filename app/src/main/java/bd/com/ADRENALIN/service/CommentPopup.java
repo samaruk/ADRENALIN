@@ -1,5 +1,6 @@
 package bd.com.ADRENALIN.service;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
@@ -8,7 +9,6 @@ import android.net.Uri;
 import android.provider.MediaStore;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -30,6 +30,7 @@ import bd.com.ADRENALIN.R;
 import bd.com.ADRENALIN.network.RetrofitClient;
 import bd.com.ADRENALIN.pojo.UploadModel;
 import bd.com.ADRENALIN.pojo.User;
+import bd.com.ADRENALIN.util.PickedImage;
 import bd.com.ADRENALIN.view.activity.BaseActivity;
 import bd.com.ADRENALIN.view.adapter.UploadedImageRecyclerViewAdapter;
 import okhttp3.MediaType;
@@ -95,8 +96,8 @@ public class CommentPopup {
             setDataToAdapter();
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","Upload Fail  ");
-            Log.e("SamarukWebSocket",e.getMessage());
+            LOG.e("SamarukWebSocket","Upload Fail  ");
+            LOG.e("SamarukWebSocket",e.getMessage());
         }
     }
     private void setButtonListeners() {
@@ -150,8 +151,7 @@ public class CommentPopup {
     }
     public void loadImagefromGallery() {
         // Create intent to Open Image applications like Gallery, Google Photos
-        Intent galleryIntent = new Intent(Intent.ACTION_PICK,
-                android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        Intent galleryIntent = PickedImage.pickIntent();
         // Start the Intent
         context.startActivityForResult(galleryIntent, RESULT_LOAD_IMG);
     }
@@ -165,7 +165,7 @@ public class CommentPopup {
                 Bitmap bitmap = MediaStore.Images.Media.getBitmap(context.getContentResolver(), selectedImage);
                 UploadModel model=new UploadModel(bitmap);
                 adpt.AddItem(model);
-                final File file = new File(getRealPathFromURI(context,selectedImage));
+                final File file = PickedImage.copyToCache(context, selectedImage);
                 RequestBody reqFile = new FileRequestBody( file,model);
                 MultipartBody.Part body = MultipartBody.Part.createFormData("Image", file.getName(), reqFile);
                 RequestBody key = RequestBody.create(MediaType.parse("text/plain"), identifier);
@@ -181,16 +181,16 @@ public class CommentPopup {
                             res = response.body().string();
                         } catch (IOException e) {
                             e.printStackTrace();
-                            Log.e("SamarukWebSocket","Upload Successfully Bur Error Response  "+e.getMessage());
+                            LOG.e("SamarukWebSocket","Upload Successfully Bur Error Response  "+e.getMessage());
                         }
-                        Log.e("SamarukWebSocket","Upload Successfully  "+res);
+                        LOG.e("SamarukWebSocket","Upload Successfully  "+res);
                     }
                     @Override
                     public void onFailure(Call<ResponseBody> call, Throwable t) {
                         //file.delete();
                         t.printStackTrace();
-                        Log.e("SamarukWebSocket","Upload Fail  ");
-                        Log.e("SamarukWebSocket",t.getMessage());
+                        LOG.e("SamarukWebSocket","Upload Fail  ");
+                        LOG.e("SamarukWebSocket",t.getMessage());
                     }
                 });
                 //file.delete();
@@ -198,23 +198,9 @@ public class CommentPopup {
 
             }
         } catch (Exception e) {
-            Log.e("SamarukWebSocket",e.getMessage());
+            LOG.e("SamarukWebSocket",e.getMessage());
 
         }
 
-    }
-    public String getRealPathFromURI(Context context, Uri contentUri) {
-        Cursor cursor = null;
-        try {
-            String[] proj = { MediaStore.Images.Media.DATA };
-            cursor = context.getContentResolver().query(contentUri,  proj, null, null, null);
-            int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-            cursor.moveToFirst();
-            return cursor.getString(column_index);
-        } finally {
-            if (cursor != null) {
-                cursor.close();
-            }
-        }
     }
 }

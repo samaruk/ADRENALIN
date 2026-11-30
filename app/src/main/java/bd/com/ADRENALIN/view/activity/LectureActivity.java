@@ -5,7 +5,6 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.widget.Toolbar;
-import android.util.Log;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -128,7 +127,7 @@ public class LectureActivity extends BaseActivity {
                             adpt.AddItem(reviewList);
                         } catch (Exception e) {
                             e.printStackTrace();
-                            Log.e("SamarukWebSocket",e.getMessage());
+                            LOG.e("SamarukWebSocket",e.getMessage());
                         }
                     }
 

@@ -1,11 +1,11 @@
 package bd.com.ADRENALIN.view.activity;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.viewpager.widget.ViewPager;
 import androidx.appcompat.widget.AppCompatButton;
-import android.util.Log;
 import android.view.View;
 
 import com.google.gson.Gson;
@@ -50,9 +50,9 @@ public class FullScreenImageViewerActivity extends BaseActivity {
             String arrStr=intent.getStringExtra(AppConstants.ExamDiscussionConstants.EXAM_DISCUSSION_ALL_IMAGES);
             String url=intent.getStringExtra(AppConstants.ExamDiscussionConstants.EXAM_DISCUSSION_IMAGE_URL);
             isDeletable=intent.getBooleanExtra(AppConstants.ExamDiscussionConstants.EXAM_DISCUSSION_IMAGE_IS_EDITABLE,false);
-            Log.e("SamarukWebSocket","EXAM_DISCUSSION_ALL_IMAGES "+arrStr);
+            LOG.e("SamarukWebSocket","EXAM_DISCUSSION_ALL_IMAGES "+arrStr);
             ArrayList<Integer> idList = new Gson().fromJson(arrStr, new TypeToken<ArrayList<Integer>>(){}.getType());
-            Log.e("SamarukWebSocket","EXAM_DISCUSSION_ALL_IMAGES size"+idList.size());
+            LOG.e("SamarukWebSocket","EXAM_DISCUSSION_ALL_IMAGES size"+idList.size());
             ArrayList<ImageModel> list =new ArrayList<ImageModel>();
             for (int id:idList) {
                 list.add(new ImageModel(id,url));

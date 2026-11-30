@@ -13,6 +13,7 @@ import android.widget.TextView;
 
 import bd.com.ADRENALIN.R;
 import bd.com.ADRENALIN.util.PrefManager;
+import bd.com.ADRENALIN.util.SystemBars;
 import butterknife.ButterKnife;
 
 /**
@@ -30,6 +31,13 @@ public class BaseActivity extends AppCompatActivity {
 
         context = BaseActivity.this;
         prefManager = new PrefManager(context);
+    }
+
+    @Override
+    protected void onPostCreate(@Nullable Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        // Android 15+ lays the screen out under the status and navigation bars: put it back between them
+        SystemBars.fitScreen(this);
     }
 
     public PrefManager getPrefManager() {

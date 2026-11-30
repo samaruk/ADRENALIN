@@ -3,7 +3,6 @@ package bd.com.ADRENALIN.view.adapter;
 import android.content.Context;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -105,7 +104,7 @@ public class ExamRecyclerViewAdapter extends
                     }else {
                         answer.setPickedAnswer(0);
                     }
-                    Log.e("RadioGroup", "setOnCheckedChangeListener => value :" + answer.getPickedAnswer());
+                    LOG.e("RadioGroup", "setOnCheckedChangeListener => value :" + answer.getPickedAnswer());
                 }
             });
         }

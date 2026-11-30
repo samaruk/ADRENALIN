@@ -1,9 +1,9 @@
 package bd.com.ADRENALIN.view.adapter;
 
+import bd.com.ADRENALIN.util.LOG;
 import androidx.core.content.ContextCompat;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -127,7 +127,7 @@ public class LectureRecyclerViewAdapter extends
                 clickedId=lecture.Id;
             } catch (Exception e) {
                 e.printStackTrace();
-                Log.e("SamarukWebSocket","Error in RoutineViewHolder is :-  "+e.getMessage());
+                LOG.e("SamarukWebSocket","Error in RoutineViewHolder is :-  "+e.getMessage());
             }
         }
         public void Hide(){
@@ -167,8 +167,8 @@ public class LectureRecyclerViewAdapter extends
             }
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","ViewHolder  ");
-            Log.e("SamarukWebSocket",e.getMessage());
+            LOG.e("SamarukWebSocket","ViewHolder  ");
+            LOG.e("SamarukWebSocket",e.getMessage());
         }
         return null;
     }
@@ -196,8 +196,8 @@ public class LectureRecyclerViewAdapter extends
                 holder.lecture=lecture;
             } catch (Exception e) {
                 e.printStackTrace();
-                Log.e("SamarukWebSocket","From Adapter  ");
-                Log.e("SamarukWebSocket",e.getMessage());
+                LOG.e("SamarukWebSocket","From Adapter  ");
+                LOG.e("SamarukWebSocket",e.getMessage());
             }
         } else if (hl instanceof LoadingViewHolder) {
             LoadingViewHolder loadingViewHolder = (LoadingViewHolder) hl;

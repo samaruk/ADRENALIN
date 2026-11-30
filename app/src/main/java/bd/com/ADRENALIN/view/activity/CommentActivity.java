@@ -1,5 +1,6 @@
 package bd.com.ADRENALIN.view.activity;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
@@ -16,7 +17,6 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.widget.Toolbar;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -41,6 +41,7 @@ import bd.com.ADRENALIN.pojo.ResponseJson;
 import bd.com.ADRENALIN.pojo.UploadModel;
 import bd.com.ADRENALIN.pojo.User;
 import bd.com.ADRENALIN.util.AppUtils;
+import bd.com.ADRENALIN.util.PickedImage;
 import bd.com.ADRENALIN.view.adapter.UploadedImageRecyclerViewAdapter;
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -164,40 +165,11 @@ public class CommentActivity extends BaseActivity {
     }
     public void loadImagefromGallery() {
         // Create intent to Open Image applications like Gallery, Google Photos
-        Intent galleryIntent = new Intent(Intent.ACTION_PICK,
-                android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        Intent galleryIntent = PickedImage.pickIntent();
         // Start the Intent
         startActivityForResult(galleryIntent, RESULT_LOAD_IMG);
     }
 
-    private void requestStoragePermission() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED)
-            return;
-
-        if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_EXTERNAL_STORAGE)) {
-            //If the user has denied the permission previously your code will come to this block
-            //Here you can explain why you need this permission
-            //Explain here why you need this permission
-        }
-        //And finally ask for the permission
-        ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, STORAGE_PERMISSION_CODE);
-    }
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-
-        //Checking the request code of our request
-        if (requestCode == STORAGE_PERMISSION_CODE) {
-
-            //If permission is granted
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                //Displaying a toast
-                Toast.makeText(this, "Permission granted now you can read the storage", Toast.LENGTH_LONG).show();
-            } else {
-                //Displaying another toast if permission is not granted
-                Toast.makeText(this, "Oops you just denied the permission", Toast.LENGTH_LONG).show();
-            }
-        }
-    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -211,7 +183,7 @@ public class CommentActivity extends BaseActivity {
                 Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), selectedImage);
                 UploadModel model=new UploadModel(bitmap);
                 adpt.AddItem(model);
-                final File  file =sourceFile= new File(getRealPathFromURI(context,selectedImage));
+                final File  file =sourceFile= PickedImage.copyToCache(context, selectedImage);
                 RequestBody reqFile = new FileRequestBody( file,model);
                 MultipartBody.Part body = MultipartBody.Part.createFormData("Image", file.getName(), reqFile);
                 RequestBody name = RequestBody.create(MediaType.parse("text/plain"), "upload_test");
@@ -227,16 +199,16 @@ public class CommentActivity extends BaseActivity {
                             res = response.body().string();
                         } catch (IOException e) {
                             e.printStackTrace();
-                            Log.e("SamarukWebSocket","Upload Successfully Bur Error Response  "+e.getMessage());
+                            LOG.e("SamarukWebSocket","Upload Successfully Bur Error Response  "+e.getMessage());
                         }
-                        Log.e("SamarukWebSocket","Upload Successfully  "+res);
+                        LOG.e("SamarukWebSocket","Upload Successfully  "+res);
                     }
                     @Override
                     public void onFailure(Call<ResponseBody> call, Throwable t) {
                         //file.delete();
                         t.printStackTrace();
-                        Log.e("SamarukWebSocket","Upload Fail  ");
-                        Log.e("SamarukWebSocket",t.getMessage());
+                        LOG.e("SamarukWebSocket","Upload Fail  ");
+                        LOG.e("SamarukWebSocket",t.getMessage());
                     }
                 });
                 //file.delete();
@@ -245,24 +217,10 @@ public class CommentActivity extends BaseActivity {
                         Toast.LENGTH_LONG).show();
             }
         } catch (Exception e) {
-            Log.e("SamarukWebSocket",e.getMessage());
+            LOG.e("SamarukWebSocket",e.getMessage());
             Toast.makeText(this, "Something went wrong", Toast.LENGTH_LONG)
                     .show();
         }
 
-    }
-    public String getRealPathFromURI(Context context, Uri contentUri) {
-        Cursor cursor = null;
-        try {
-            String[] proj = { MediaStore.Images.Media.DATA };
-            cursor = context.getContentResolver().query(contentUri,  proj, null, null, null);
-            int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-            cursor.moveToFirst();
-            return cursor.getString(column_index);
-        } finally {
-            if (cursor != null) {
-                cursor.close();
-            }
-        }
     }
 }

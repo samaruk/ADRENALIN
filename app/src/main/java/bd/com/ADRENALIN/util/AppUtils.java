@@ -18,7 +18,6 @@ import android.os.PowerManager;
 import android.provider.Settings;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
@@ -393,7 +392,7 @@ public class AppUtils {
         result = isOnline(ctx) && (!isConnectionRoaming(ctx) || isRoamingEnabled(ctx));
 
         if (!result) {
-            Log.w(LOGTAG, "no network connection allowed");
+            LOG.w(LOGTAG, "no network connection allowed");
         }
 
         return result;
@@ -420,10 +419,10 @@ public class AppUtils {
      */
     public static void logLongStrings(String logTag, String str) {
         if (str.length() > 4000) {
-            Log.d(logTag, str.substring(0, 4000));
+            LOG.d(logTag, str.substring(0, 4000));
             logLongStrings(logTag, str.substring(4000));
         } else {
-            Log.d(logTag, str);
+            LOG.d(logTag, str);
         }
     }
 
@@ -511,20 +510,6 @@ public class AppUtils {
         }
     }
 
-    /**
-     * Show the activity over the lockscreen and wake up the device. If you launched the app
-     * manually both of these conditions are already true. If you deployed from the IDE, however,
-     * this will save you from hundreds of power button presses and pattern swiping per day!
-     */
-    public static void riseAndShine(Activity activity) {
-        activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED);
-
-        PowerManager power = (PowerManager) activity.getSystemService(Context.POWER_SERVICE);
-        PowerManager.WakeLock lock = power.newWakeLock(PowerManager.FULL_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP | PowerManager.ON_AFTER_RELEASE, "wakeup!");
-
-        lock.acquire(100000);
-        lock.release();
-    }
 
 
     public static int getToolbarHeight(Context context) {

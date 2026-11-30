@@ -1,7 +1,7 @@
 package bd.com.ADRENALIN.view.adapter;
 
+import bd.com.ADRENALIN.util.LOG;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -120,7 +120,7 @@ public class ExamAnswerRecyclerViewAdapter extends
                 }
             } catch (Exception e) {
                 e.printStackTrace();
-                Log.e("SamarukWebSocket","Error in RoutineViewHolder is :-  "+e.getMessage());
+                LOG.e("SamarukWebSocket","Error in RoutineViewHolder is :-  "+e.getMessage());
             }
         }
     }

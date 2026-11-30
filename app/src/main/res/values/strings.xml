@@ -125,8 +125,6 @@
     <string name="powered_by">Powered by Iqrasys.com</string>
     <string name="powered_by_url">http://www.Iqrasys.com</string>
 
-    <string name="facebook_app_id">1444231415667187</string>
-    <string name="fb_login_protocol_scheme">fb1444231415667187</string>
 
     <!-- Sign in / sign up / forgot password (2026-09) -->
     <string name="hint_email_or_phone">Email or Phone number</string>
@@ -146,6 +144,8 @@
     <string name="lbl_select_batch">Select batch</string>
     <string name="lbl_registration_success">Registration Successful!</string>
     <string name="btn_register">Register</string>
+    <string name="lbl_signup_privacy">By registering you agree to our Privacy Policy (tap to read it).</string>
+    <string name="lbl_privacy_policy">Privacy policy</string>
     <string name="lbl_forgot_password">Forgot Password</string>
     <string name="lbl_forgot_password_link">Forgot password?</string>
     <string name="lbl_forgot_password_help">Enter the email address or phone number of your account. A verification code will be sent to you by email or SMS.</string>

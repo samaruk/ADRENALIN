@@ -21,7 +21,6 @@ import bd.com.ADRENALIN.pojo.Merit;
 import bd.com.ADRENALIN.pojo.NotificationEventModel;
 import bd.com.ADRENALIN.pojo.PasswordUpdate;
 import bd.com.ADRENALIN.pojo.PostModel.bd.com.dvec.pojo.PostModel.AppReviewPostModel;
-import bd.com.ADRENALIN.pojo.PostModel.bd.com.dvec.pojo.PostModel.DevicePostModel;
 import bd.com.ADRENALIN.pojo.PostModel.bd.com.dvec.pojo.PostModel.ExamDiscussionPostModel;
 import bd.com.ADRENALIN.pojo.PostModel.bd.com.dvec.pojo.PostModel.ExamUserStatus;
 import bd.com.ADRENALIN.pojo.ResponseJson;
@@ -148,8 +147,6 @@ public interface ApiService {
     @GET("Lecture/GetDetail")
     Call<ResponseJsonGeneric<QuestionExplanation>> getLectureDetail(@Query("ExamId") int LectureId);//Here Exam is mistake. It will be LectureId
 
-    @POST("Device/Add")
-    Call<ResponseJson> AddDevice(@Body DevicePostModel model);
     @GET("Notification/GetById")
     Call<ResponseJsonGeneric<NotificationEventModel>> getNotification(@Query("UserId") String UserId, @Query("Id") int NotificationId);
     //http://deshnow.com/Home/SetLog?DeviceId=Testing&Message=Testing

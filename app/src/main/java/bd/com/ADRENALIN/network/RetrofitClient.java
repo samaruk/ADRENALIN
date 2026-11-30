@@ -1,7 +1,7 @@
 package bd.com.ADRENALIN.network;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Context;
-import android.util.Log;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -35,7 +35,6 @@ public class RetrofitClient {
     //public static final String BASE_URL = "http://docxambd.com/";
     /** Server address; set in app/build.gradle (a test build may pass -PbaseUrl=http://10.0.2.2:5094/). */
     public static final String BASE_URL = BuildConfig.BASE_URL;
-    public static final String BASE_URL_MOCKY = "http://www.mocky.io/v2/";
 
     public static final String QUESTION_SERIALIZER = "QUESTION_SERIALIZER";
     public static final String EXAM_DESERIALIZER = "EXAM_DESERIALIZER";
@@ -128,7 +127,7 @@ public class RetrofitClient {
                     .build();
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket", "getTestClient  "+e.getMessage() );
+            LOG.e("SamarukWebSocket", "getTestClient  "+e.getMessage() );
         }
         return model;
     }

@@ -1,12 +1,12 @@
 package bd.com.ADRENALIN.view.adapter;
 
+import bd.com.ADRENALIN.util.LOG;
 /**
  * Created by iqrasys on 8/19/2017.
  */
 import android.content.DialogInterface;
 import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -109,7 +109,7 @@ public class ExamDiscussionRecyclerViewAdapter extends
                                                         }
                                                         position++;
                                                     }
-                                                    Log.e("SamarukWebSocket","onDeleteComment called  and position is "+position);
+                                                    LOG.e("SamarukWebSocket","onDeleteComment called  and position is "+position);
                                                     bookArrayList.remove(position);
                                                     notifyItemRemoved(position);
                                                 }
@@ -130,7 +130,7 @@ public class ExamDiscussionRecyclerViewAdapter extends
                 });
                 builder.show();
             }else{
-                Log.e("SamarukWebSocket","onDeleteComment called  But Data is Null.");
+                LOG.e("SamarukWebSocket","onDeleteComment called  But Data is Null.");
             }
 
         }
@@ -159,8 +159,8 @@ public class ExamDiscussionRecyclerViewAdapter extends
             }
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","ViewHolder  ");
-            Log.e("SamarukWebSocket",e.getMessage());
+            LOG.e("SamarukWebSocket","ViewHolder  ");
+            LOG.e("SamarukWebSocket",e.getMessage());
         }
         return null;
     }
@@ -186,8 +186,8 @@ public class ExamDiscussionRecyclerViewAdapter extends
                 }
             } catch (Exception e) {
                 e.printStackTrace();
-                Log.e("SamarukWebSocket","From Adapter  ");
-                Log.e("SamarukWebSocket",e.getMessage());
+                LOG.e("SamarukWebSocket","From Adapter  ");
+                LOG.e("SamarukWebSocket",e.getMessage());
             }
         } else if (holder instanceof LoadingViewHolder) {
             LoadingViewHolder loadingViewHolder = (LoadingViewHolder) holder;

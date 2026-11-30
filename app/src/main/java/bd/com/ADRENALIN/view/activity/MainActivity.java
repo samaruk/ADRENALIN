@@ -1,5 +1,6 @@
 package bd.com.ADRENALIN.view.activity;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -27,6 +28,7 @@ import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.core.view.GravityCompat;
+import androidx.activity.OnBackPressedCallback;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
@@ -37,7 +39,6 @@ import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
@@ -48,11 +49,7 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
-import com.facebook.login.LoginManager;
 
-import org.java_websocket.client.WebSocketClient;
-import org.java_websocket.drafts.Draft_17;
-import org.java_websocket.handshake.ServerHandshake;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -112,7 +109,6 @@ public class MainActivity extends BaseActivity {
     private CollapsingToolbarLayout collapsingToolbarLayout;
     private Context context;
     private ActionBarDrawerToggle actionBarDrawerToggle;
-    private WebSocketClient mWebSocketClient;
     private String collapsingToolbarTitle;
 
     private User user;
@@ -150,6 +146,7 @@ public class MainActivity extends BaseActivity {
         setupCollapsingToolbar();
 
         setupNavigationDrawer(toolbar);
+        closeDrawerOnBack();
 
         setupNavViewHeader();
 
@@ -158,10 +155,10 @@ public class MainActivity extends BaseActivity {
         if (intent != null) {
             int eventId = intent.getIntExtra(AppConstants.NotificatioEvent.EVENT_ID, 0);
             if (eventId == 0) {
-                Log.e("SamarukWebSocket", "No EVENT_ID Received.");
+                LOG.e("SamarukWebSocket", "No EVENT_ID Received.");
                 getExamTypesFromApi();
             } else {
-                Log.e("SamarukWebSocket", "EVENT_ID Is " + eventId + ".");
+                LOG.e("SamarukWebSocket", "EVENT_ID Is " + eventId + ".");
                 intent.putExtra(AppConstants.NotificatioEvent.EVENT_ID, 0);
                 getNotification(eventId);
             }
@@ -344,13 +341,13 @@ public class MainActivity extends BaseActivity {
 
     private void getExamTypesFromApi() {
 
-        Log.e("SamarukWebSocket", "EVENT_ID Is " + user.getId());
+        LOG.e("SamarukWebSocket", "EVENT_ID Is " + user.getId());
         RetrofitClient.getApiService(context).getExamTypeByUser(user.getId()).enqueue(new ApiCallback<List<ExamType>>(context,
                 new Callback<List<ExamType>>() {
                     @Override
                     public void onResponse(Call<List<ExamType>> call, Response<List<ExamType>> response) {
                         List<ExamType> examTypeList = response.body();
-                        Log.e("SamarukWebSocket", "EVENT_ID Is " + examTypeList);
+                        LOG.e("SamarukWebSocket", "EVENT_ID Is " + examTypeList);
 //                        LOG.e(TAG, examTypeList.toString());
                         if (examTypeList != null && !examTypeList.isEmpty() && examTypeList.size() == 1) {
                             ExamType selectedExamType = examTypeList.get(0);
@@ -637,9 +634,9 @@ public class MainActivity extends BaseActivity {
 
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket", "FirebaseInstanceId Error :- "+e.getMessage());
+            LOG.e("SamarukWebSocket", "FirebaseInstanceId Error :- "+e.getMessage());
         }*/
-        //Log.e("SamarukWebSocket", "The Token :- "+new AppFirebaseInstanceIdService().GetToken());
+        //LOG.e("SamarukWebSocket", "The Token :- "+new AppFirebaseInstanceIdService().GetToken());
 //        connectWebSocket();
     }
 
@@ -650,9 +647,6 @@ public class MainActivity extends BaseActivity {
                     @Override
                     public void onClick(DialogInterface dialogInterface, int i) {
                         getPrefManager().clearPrefManager();
-//                        Facebook logout
-//                        https://stackoverflow.com/questions/29305232/facebook-sdk-4-for-android-how-to-log-out-programmatically
-                        LoginManager.getInstance().logOut();
                         Intent intent = new Intent(context, SignInActivity.class);
                         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                         dialogInterface.dismiss();
@@ -673,56 +667,25 @@ public class MainActivity extends BaseActivity {
 
     }
 
-    @Override
-    public void onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawers();
-            return;
-        }
-
-        super.onBackPressed();
-    }
-
-    private void connectWebSocket() {
-        URI uri;
-        try {
-            uri = new URI("ws://gis.laconicsoft.com/api/EventHandler?UserId=8113740C-C747-4AA8-BDB5-51BEE7556398&appId=2222");
-        } catch (URISyntaxException e) {
-            e.printStackTrace();
-            return;
-        }
-
-        Log.e("SamarukWebSocket", "Calling successfull ");
-        Log.e("SamarukWebSocket", uri.getPath().toString());
-        mWebSocketClient = new WebSocketClient(uri, new Draft_17()) {
+    /** Back closes the open drawer (a callback, because Android 16 does not call onBackPressed any more). */
+    private void closeDrawerOnBack() {
+        final OnBackPressedCallback closeDrawer = new OnBackPressedCallback(false) {
             @Override
-            public void onOpen(ServerHandshake serverHandshake) {
-                Log.e("SamarukWebSocket", "Opened successfull ");
-            }
-
-            @Override
-            public void onMessage(String s) {
-                final String message = s;
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        //TextView textView = (TextView)findViewById(R.id.messages);
-                        //textView.setText(textView.getText() + "\n" + message);
-                        Log.e("SamarukWebSocket", "Getting Message " + message);
-                    }
-                });
-            }
-
-            @Override
-            public void onClose(int i, String s, boolean b) {
-                Log.i("SamarukWebSocket", "Closed " + s);
-            }
-
-            @Override
-            public void onError(Exception e) {
-                Log.e("SamarukWebSocket", "Closed " + e.getMessage());
+            public void handleOnBackPressed() {
+                drawerLayout.closeDrawers();
             }
         };
-        mWebSocketClient.connect();
+        getOnBackPressedDispatcher().addCallback(this, closeDrawer);
+        drawerLayout.addDrawerListener(new DrawerLayout.SimpleDrawerListener() {
+            @Override
+            public void onDrawerOpened(View drawerView) {
+                closeDrawer.setEnabled(true);
+            }
+
+            @Override
+            public void onDrawerClosed(View drawerView) {
+                closeDrawer.setEnabled(false);
+            }
+        });
     }
 }

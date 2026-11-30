@@ -1,10 +1,10 @@
 package bd.com.ADRENALIN.view.adapter;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -87,7 +87,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter<ImageRecycler
                                 recyclerView.setAdapter(that);
                                 } catch (Exception e) {
                                 e.printStackTrace();
-                                Log.e("SamarukWebSocket",e.getMessage());
+                                LOG.e("SamarukWebSocket",e.getMessage());
                             }
                         }
 
@@ -98,7 +98,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter<ImageRecycler
                     }));
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","ImageRecyclerViewAdapter GetCommentImageId  Error "+e.getMessage());
+            LOG.e("SamarukWebSocket","ImageRecyclerViewAdapter GetCommentImageId  Error "+e.getMessage());
         }
 
     }
@@ -108,7 +108,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter<ImageRecycler
             for (ImageModel id:galleryList) {
                 idList.add(id.Id);
             }
-            Log.e("SamarukWebSocket","showFullScreen  idList "+new Gson().toJson(idList));
+            LOG.e("SamarukWebSocket","showFullScreen  idList "+new Gson().toJson(idList));
             Intent intent = new Intent(context, FullScreenImageViewerActivity.class);
             intent.putExtra(AppConstants.ExamDiscussionConstants.EXAM_DISCUSSION_IMAGE_POSITION, i);
             intent.putExtra(AppConstants.ExamDiscussionConstants.EXAM_DISCUSSION_IMAGE_URL, url);
@@ -118,7 +118,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter<ImageRecycler
             AppUtils.startActivityAnimation(context);
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","showFullScreen  Error "+e.getMessage());
+            LOG.e("SamarukWebSocket","showFullScreen  Error "+e.getMessage());
         }
     }
     @Override
@@ -131,7 +131,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter<ImageRecycler
         try {
             //viewHolder.img.setScaleType(ImageView.ScaleType.CENTER_CROP);
             ImageModel data = galleryList.get(i);
-            Log.e("SamarukWebSocket","ImageRecyclerViewAdapter data.Id  "+data.Id);
+            LOG.e("SamarukWebSocket","ImageRecyclerViewAdapter data.Id  "+data.Id);
             data.img = viewHolder.img;
             data.progressBar=viewHolder.progressBar;
             if(data.bitmap!=null) {
@@ -148,7 +148,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter<ImageRecycler
             });
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","ImageRecyclerViewAdapter onBindViewHolder  Error "+e.getMessage());
+            LOG.e("SamarukWebSocket","ImageRecyclerViewAdapter onBindViewHolder  Error "+e.getMessage());
         }
     }
     @Override
@@ -164,7 +164,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter<ImageRecycler
         public ViewHolder(View view) {
             super(view);
             ButterKnife.bind(this, view);
-            Log.e("SamarukWebSocket", "ViewHolder  ");
+            LOG.e("SamarukWebSocket", "ViewHolder  ");
         }
     }
     public void AddItem(ImageModel item) {

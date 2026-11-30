@@ -1,6 +1,6 @@
 package bd.com.ADRENALIN.pojo;
 
-import android.util.Log;
+import bd.com.ADRENALIN.util.LOG;
 
 import java.util.ArrayList;
 
@@ -29,7 +29,7 @@ public class Lecture {
             review.Images=new ArrayList<ImageModel>();
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket",e.getMessage());
+            LOG.e("SamarukWebSocket",e.getMessage());
         }
         return review;
     }

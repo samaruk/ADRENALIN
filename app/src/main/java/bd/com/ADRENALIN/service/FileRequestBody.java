@@ -1,5 +1,6 @@
 package bd.com.ADRENALIN.service;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.annotation.Nullable;
@@ -53,7 +54,7 @@ public class FileRequestBody extends RequestBody {
                 handler.post(new ProgressUpdater(uploaded, fileLength));
                 uploaded += read;
                 sink.write(buffer, 0, read);
-                //Log.e("","onProgress : "+100*uploaded/ fileLength);
+                //LOG.e("","onProgress : "+100*uploaded/ fileLength);
             }
             mListener.onFinish();
         } finally {

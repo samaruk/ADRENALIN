@@ -1,5 +1,6 @@
 package bd.com.ADRENALIN.view.adapter;
 
+import bd.com.ADRENALIN.util.LOG;
 /**
  * Created by iqrasys on 8/20/2017.
  */
@@ -9,7 +10,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -173,7 +173,7 @@ public class ExamDiscussionReplyRecyclerViewAdapter extends
                                                         }
                                                         position++;
                                                     }
-                                                    Log.e("SamarukWebSocket","onDeleteComment called  and position is "+position);
+                                                    LOG.e("SamarukWebSocket","onDeleteComment called  and position is "+position);
                                                     bookArrayList.remove(position);
                                                     notifyItemRemoved(position);
                                                 }
@@ -194,7 +194,7 @@ public class ExamDiscussionReplyRecyclerViewAdapter extends
                 });
                 builder.show();
             }else{
-                Log.e("SamarukWebSocket","onDeleteComment called  But Data is Null.");
+                LOG.e("SamarukWebSocket","onDeleteComment called  But Data is Null.");
             }
 
         }
@@ -309,7 +309,7 @@ public class ExamDiscussionReplyRecyclerViewAdapter extends
                             SetLoading();
                         }
                         //Gson gson = new Gson();
-                        //Log.e("Samaruk Hossain.",gson.toJson(reviewList));
+                        //LOG.e("Samaruk Hossain.",gson.toJson(reviewList));
                     }
 
                     @Override

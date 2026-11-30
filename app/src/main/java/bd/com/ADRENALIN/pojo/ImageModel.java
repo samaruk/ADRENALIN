@@ -1,8 +1,8 @@
 package bd.com.ADRENALIN.pojo;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
@@ -69,7 +69,7 @@ public class ImageModel implements FileRequestBody.ProgressListener {
                     .into(img);
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("SamarukWebSocket","ImageModel Set  Error in Ex "+e.getMessage());
+            LOG.e("SamarukWebSocket","ImageModel Set  Error in Ex "+e.getMessage());
         }
     }
     public void SetLarge(Context context){

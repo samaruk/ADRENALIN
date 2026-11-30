@@ -10,13 +10,10 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import com.facebook.CallbackManager;
 import com.google.android.material.textfield.TextInputLayout;
-import com.facebook.login.LoginManager;
 
 import bd.com.ADRENALIN.network.ApiCallback;
 import bd.com.ADRENALIN.network.RetrofitClient;
-import bd.com.ADRENALIN.pojo.DeviceModel;
 import bd.com.ADRENALIN.pojo.User;
 import bd.com.ADRENALIN.util.AppUtils;
 import bd.com.ADRENALIN.util.LOG;
@@ -52,7 +49,6 @@ public class SignInActivity extends BaseActivity {
     TextView txtForgotPassword;
 
 
-    private CallbackManager callbackManager;
 
     private int RC_SIGN_IN = 499;
 
@@ -94,7 +90,6 @@ public class SignInActivity extends BaseActivity {
 
             @Override
             public void onClick(View v) {
-                LoginManager.getInstance().logOut();
                 startActivity(new Intent(context, SignUpActivity.class));
                 AppUtils.startActivityAnimation(context);
             }
@@ -146,9 +141,6 @@ public class SignInActivity extends BaseActivity {
     }
 
     private void gotoHome(boolean isLogedIn) {
-        if(isLogedIn){
-            DeviceModel.Save(context);
-        }
         Intent intent = new Intent(context, MainActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(intent);

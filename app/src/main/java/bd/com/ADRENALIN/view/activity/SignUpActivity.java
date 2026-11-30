@@ -17,6 +17,7 @@ import bd.com.ADRENALIN.network.RetrofitClient;
 import bd.com.ADRENALIN.pojo.RegistrationOptions;
 import bd.com.ADRENALIN.pojo.RegistrationRequest;
 import bd.com.ADRENALIN.pojo.ResponseJson;
+import bd.com.ADRENALIN.util.ContentUi;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import retrofit2.Call;
@@ -56,6 +57,8 @@ public class SignUpActivity extends BaseActivity {
     AppCompatButton btnRegister;
     @BindView(R.id.tvSignUpError)
     TextView tvError;
+    @BindView(R.id.tvPrivacyPolicy)
+    TextView tvPrivacyPolicy;
 
     private RegistrationOptions options;
 
@@ -74,6 +77,12 @@ public class SignUpActivity extends BaseActivity {
             @Override
             public void onClick(View v) {
                 register();
+            }
+        });
+        tvPrivacyPolicy.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ContentUi.open(context, RetrofitClient.BASE_URL + "PrivacyPolicy");
             }
         });
         loadOptions();

@@ -1,6 +1,5 @@
 package bd.com.ADRENALIN.util;
 
-import android.util.Log;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -21,7 +20,7 @@ public class TestDeserialiser implements JsonDeserializer<ResponseJson> {
     public ResponseJson deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
 
 
-        Log.e("SamarukWebSocket", "TestDeserialiser "+json.toString() );
+        LOG.e("SamarukWebSocket", "TestDeserialiser "+json.toString() );
 
         return new ResponseJson();
     }

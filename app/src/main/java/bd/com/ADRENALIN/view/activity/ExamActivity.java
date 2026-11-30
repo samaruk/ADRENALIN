@@ -1,5 +1,6 @@
 package bd.com.ADRENALIN.view.activity;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -13,7 +14,6 @@ import androidx.appcompat.widget.AppCompatButton;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.widget.Toolbar;
-import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
@@ -117,6 +117,13 @@ public class ExamActivity extends BaseActivity {
         context = this;
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        // Back asks before leaving the exam (a callback, because Android 16 does not call onBackPressed any more)
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                showGoBackWarning();
+            }
+        });
 
         userId = getPrefManager().getUserInfo() != null ? getPrefManager().getUserInfo().getId() : "";
         btnSubmit.setEnabled(false);
@@ -149,7 +156,7 @@ public class ExamActivity extends BaseActivity {
             fromArchive = intent.getBooleanExtra(AppConstants.ExamConstants.INTENT_FROM_ARCHIVE, false);
             if (examString != null && !examString.isEmpty()) {
                 examInfo = new Gson().fromJson(examString, Exam.class);
-                Log.e(TAG, examString);
+                LOG.e(TAG, examString);
                 examId = examInfo.getId();
                 durationInMinute = examInfo.getDuration();
                 ExamActivity.this.setTitle(isReExam ? getString(R.string.lbl_reexam) + ": " + examInfo.getName() : examInfo.getName());
@@ -196,7 +203,7 @@ public class ExamActivity extends BaseActivity {
 
                     @Override
                     public void onFailure(Call<ExamSession> call, Throwable t) {
-                        Log.e(TAG, "startSession failed: " + t.getMessage());
+                        LOG.e(TAG, "startSession failed: " + t.getMessage());
                         continueOffline();
                     }
                 }));
@@ -340,7 +347,7 @@ public class ExamActivity extends BaseActivity {
                 showMsg(getString(R.string.lbl_exam_resumed));
             }
         } catch (Exception e) {
-            Log.e(TAG, "restoreAnswers: " + e.getMessage());
+            LOG.e(TAG, "restoreAnswers: " + e.getMessage());
         }
     }
 
@@ -564,10 +571,6 @@ public class ExamActivity extends BaseActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    @Override
-    public void onBackPressed() {
-        showGoBackWarning();
-    }
 
     @Override
     protected void onPause() {

@@ -1,5 +1,6 @@
 package bd.com.ADRENALIN.view.activity;
 
+import bd.com.ADRENALIN.util.LOG;
 import android.content.Context;
 import android.os.Bundle;
 import androidx.annotation.Nullable;
@@ -58,7 +59,7 @@ public class AnswerSummaryListActivity extends BaseActivity {
                     public void onResponse(Call<List<AnswerSummary>> call, Response<List<AnswerSummary>> response) {
                         List<AnswerSummary> answerSummaries = response.body();
                         setDataToAdapter(answerSummaries);
-                        //Log.e(TAG, new Gson().toJson(answerSummaries));
+                        //LOG.e(TAG, new Gson().toJson(answerSummaries));
                     }
 
                     @Override

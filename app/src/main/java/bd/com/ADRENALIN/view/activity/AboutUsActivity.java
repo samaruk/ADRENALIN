@@ -136,6 +136,7 @@ public class AboutUsActivity extends BaseActivity {
         addLink(links, R.drawable.ic_cc_chat, getString(R.string.lbl_facebook), a.FacebookUrl);
         addLink(links, R.drawable.ic_cc_play, getString(R.string.lbl_youtube), a.YouTubeUrl);
         addLink(links, R.drawable.ic_cc_place, getString(R.string.lbl_map), a.MapUrl);
+        addLink(links, R.drawable.ic_cc_lock, getString(R.string.lbl_privacy_policy), RetrofitClient.BASE_URL + "PrivacyPolicy");
         findViewById(R.id.about_links_card).setVisibility(links.getChildCount() > 0 ? View.VISIBLE : View.GONE);
 
         RecyclerView gallery = findViewById(R.id.about_gallery);

@@ -1,23 +1,50 @@
 apply plugin: 'com.android.application'
 
+// Server of the published app. A release build uses it unless -PreleaseBaseUrl names another public server.
+def productionUrl = 'https://docxambd.com/'
+// Test builds (debug) talk to the LAN test server unless -PbaseUrl says otherwise,
+// e.g. gradlew assembleDebug -PbaseUrl=http://10.0.2.2:5094/ for the emulator. -PbaseUrl never reaches a release.
+def testUrl = 'http://192.168.1.235:7988/'
+
+/** True for a LAN, loopback or emulator address, which a phone outside the office cannot reach. */
+static boolean isPrivateUrl(String url) {
+    def host = new URI(url).host ?: ''
+    return host == 'localhost' || host.startsWith('127.') || host.startsWith('10.') || host.startsWith('192.168.') ||
+            host ==~ /172\.(1[6-9]|2[0-9]|3[01])\..*/
+}
+
 android {
-    compileSdk 34
+    namespace 'bd.com.ADRENALIN'
+    compileSdk 36
     defaultConfig {
+        // The published app: never change the application id
         applicationId "bd.com.ADRENALIN"
-        minSdkVersion 19
-        targetSdkVersion 34
-        versionCode 24
-        versionName "1.24"
+        // OkHttp 4 and AppCompat 1.7 do not run below Android 5
+        minSdkVersion 21
+        // Google Play takes only apps that target Android 16; see SystemBars for what that changes
+        targetSdkVersion 36
+        // Raise the code for every upload to Google Play (1.20 was 20; 21-24 were test builds only)
+        versionCode 25
+        versionName "1.21"
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         multiDexEnabled true
-        // Server the app talks to. A test build can point elsewhere: gradlew assembleDebug -PbaseUrl=http://10.0.2.2:5094/
-        buildConfigField "String", "BASE_URL", "\"" + (project.findProperty("baseUrl") ?: "http://192.168.1.235:7988/") + "\""
+    }
+    buildFeatures {
+        buildConfig true
     }
     buildTypes {
+        debug {
+            buildConfigField "String", "BASE_URL", "\"" + (project.findProperty("baseUrl") ?: testUrl) + "\""
+        }
         //TODO: MUST check each lib for proguard configuration //
         release {
+            def releaseUrl = project.findProperty("releaseBaseUrl") ?: productionUrl
+            if (isPrivateUrl(releaseUrl)) {
+                throw new GradleException("A release build cannot use the test address " + releaseUrl)
+            }
+            buildConfigField "String", "BASE_URL", "\"" + releaseUrl + "\""
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     sourceSets {
@@ -26,7 +53,7 @@ android {
         }
     }
 
-    lintOptions {
+    lint {
         checkReleaseBuilds false
         abortOnError false
     }
@@ -39,19 +66,21 @@ android {
 
 
 dependencies {
+    // AppCompat brings Kotlin 1.8, OkHttp the older jdk7/jdk8 parts: one version for all of them
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     androidTestImplementation('androidx.test.espresso:espresso-core:3.1.0', {
         exclude group: 'com.android.support', module: 'support-annotations'
     })
     testImplementation 'junit:junit:4.13'
-    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'androidx.browser:browser:1.3.0'
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'androidx.recyclerview:recyclerview:1.1.0'
     implementation 'com.google.android.material:material:1.2.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
-    implementation "org.java-websocket:Java-WebSocket:1.3.0"
-    implementation 'com.google.code.gson:gson:2.8.6'
+    // 2.8.9 fixes CVE-2022-25647 (deserialization of untrusted data could exhaust memory)
+    implementation 'com.google.code.gson:gson:2.8.9'
     implementation 'androidx.multidex:multidex:2.0.1'
 
     //Timber
@@ -60,8 +89,10 @@ dependencies {
     // http://square.github.io/retrofit/
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    // OkHttp 4.12 (4.9.2+ fixes CVE-2021-0341, host name checks); the app ran on OkHttp 4.6 before
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     // https://stackoverflow.com/a/33256827
-    implementation 'com.squareup.okhttp3:logging-interceptor:4.6.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
 
     // http://jakewharton.github.io/butterknife/
     implementation 'com.jakewharton:butterknife:10.2.1'
@@ -78,15 +109,4 @@ dependencies {
     implementation 'com.github.bumptech.glide:glide:3.7.0'
 
     implementation 'at.blogc:expandabletextview:1.0.3'
-
-    // Android SDK
-    implementation 'com.facebook.android:facebook-android-sdk:4.24.0'
-
-    // Google Sign In Auth
-    implementation 'com.google.android.gms:play-services-auth:19.0.0'
-    implementation 'com.google.firebase:firebase-messaging:21.0.1'
-    implementation 'com.google.firebase:firebase-core:18.0.0'
-
 }
-
-apply plugin: 'com.google.gms.google-services' // For Google Sign In. Also see why its in the bottom. https://stackoverflow.com/a/38834120/2709580

@@ -22,7 +22,7 @@ public class QuestionSerializer implements JsonSerializer<Exam> {
 
     @Override
     public JsonElement serialize(Exam exam, Type typeOfSrc, JsonSerializationContext context) {
-//        Log.e("serialize", new Gson().toJson(exam));
+//        LOG.e("serialize", new Gson().toJson(exam));
         JsonObject examJsonObject = new JsonObject();
         examJsonObject.addProperty("Id", exam.getId());
         examJsonObject.addProperty("U", exam.getUserId());

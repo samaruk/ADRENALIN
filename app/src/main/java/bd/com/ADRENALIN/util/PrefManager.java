@@ -9,7 +9,6 @@ import com.google.gson.Gson;
 import bd.com.ADRENALIN.pojo.Exam;
 import bd.com.ADRENALIN.pojo.ExamDraft;
 import bd.com.ADRENALIN.pojo.ExamType;
-import bd.com.ADRENALIN.pojo.DeviceModel;
 import bd.com.ADRENALIN.pojo.User;
 
 
@@ -60,14 +59,6 @@ public class PrefManager {
     public User getUserInfo() {
         String userJson = pref.getString(USER_INFO, null);
         if (userJson != null) {
-            try {
-                if(IsDeviceSet()<0){
-                    DeviceModel.Save(_context);
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-                Log.e("SamarukWebSocket", "Preference  Error. "+e.getMessage() );
-            }
             return gson.fromJson(userJson, User.class);
         }
         return null;
@@ -93,14 +84,6 @@ public class PrefManager {
 
     public boolean isRememberMe() {
         return pref.getBoolean(REMEMBER_ME, false);
-    }
-
-    public void setIsDeviceSet(int rememberMe) {
-        editor.putInt(IS_DEVICE_SET_INT, rememberMe).commit();
-    }
-
-    public int IsDeviceSet() {
-        return pref.getInt(IS_DEVICE_SET_INT, 0);
     }
 
     public Exam getNexExamInfo() {
