@@ -9,12 +9,21 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.text.InputType;
+import android.widget.LinearLayout;
+
+import androidx.appcompat.app.AlertDialog;
+
+import java.util.HashMap;
+import java.util.Map;
 import android.widget.RadioButton;
 
 import bd.com.ADRENALIN.R;
 import bd.com.ADRENALIN.network.ApiCallback;
 import bd.com.ADRENALIN.network.RetrofitClient;
 import bd.com.ADRENALIN.pojo.ApiGenericResponse;
+import bd.com.ADRENALIN.pojo.ResponseJson;
+import bd.com.ADRENALIN.view.activity.SignInActivity;
 import bd.com.ADRENALIN.pojo.User;
 import bd.com.ADRENALIN.util.AppUtils;
 import bd.com.ADRENALIN.util.LOG;
@@ -44,6 +53,8 @@ public class UserProfileFragment extends BaseFragment {
     Button btnUpdate;
     @BindView(R.id.btn_update_password)
     Button btnUpdatePassword;
+    @BindView(R.id.btn_delete_account)
+    Button btnDeleteAccount;
     @BindView(R.id.rbMale)
     RadioButton rbMale;
     @BindView(R.id.rbFemale)
@@ -93,6 +104,13 @@ public class UserProfileFragment extends BaseFragment {
             }
         });
 
+        btnDeleteAccount.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                confirmDeleteAccount();
+            }
+        });
+
         btnUpdatePassword.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -100,6 +118,71 @@ public class UserProfileFragment extends BaseFragment {
                 AppUtils.startActivityAnimation(getActivity());
             }
         });
+    }
+
+    /** Google Play: the account can be deleted in the app. The password is asked again; see AccountDeletion on the server. */
+    private void confirmDeleteAccount() {
+        final EditText password = new EditText(context);
+        password.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        password.setTypeface(android.graphics.Typeface.DEFAULT); // a password box falls back to monospace
+        password.setHint(R.string.hint_delete_account_password);
+        LinearLayout box = new LinearLayout(context);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, 0, pad, 0);
+        box.addView(password, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        final AlertDialog dialog = new AlertDialog.Builder(context, R.style.AppTheme_Dark_Dialog)
+                .setTitle(R.string.lbl_delete_account_title)
+                .setMessage(R.string.lbl_delete_account_text)
+                .setView(box)
+                .setNegativeButton(R.string.btn_no, null)
+                .setPositiveButton(R.string.btn_delete, null)
+                .create();
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String value = password.getText().toString();
+            if (value.isEmpty()) {
+                password.setError(getString(R.string.err_delete_account_password));
+                return;
+            }
+            dialog.dismiss();
+            deleteAccount(value);
+        }));
+        dialog.show();
+    }
+
+    private void deleteAccount(String password) {
+        User user = getPrefManager().getUserInfo();
+        if (user == null) return;
+        btnDeleteAccount.setEnabled(false);
+        Map<String, String> body = new HashMap<>();
+        body.put("UserId", user.getId());
+        body.put("Password", password);
+        RetrofitClient.getApiService(context).deleteAccount(body).enqueue(new ApiCallback<ResponseJson>(context,
+                new Callback<ResponseJson>() {
+                    @Override
+                    public void onResponse(Call<ResponseJson> call, Response<ResponseJson> response) {
+                        if (getActivity() == null) return;
+                        btnDeleteAccount.setEnabled(true);
+                        ResponseJson result = response.body();
+                        if (result == null || result.getIsError()) {
+                            showMsg(result != null && result.getMsg() != null ? result.getMsg() : getString(R.string.err_server));
+                            return;
+                        }
+                        // Signed out as after Log Out, then back to the sign-in screen
+                        getPrefManager().clearPrefManager();
+                        android.widget.Toast.makeText(context, R.string.lbl_account_deleted, android.widget.Toast.LENGTH_LONG).show();
+                        Intent intent = new Intent(context, SignInActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        getActivity().finish();
+                    }
+
+                    @Override
+                    public void onFailure(Call<ResponseJson> call, Throwable t) {
+                        if (getActivity() == null) return;
+                        btnDeleteAccount.setEnabled(true);
+                        showMsg(getString(R.string.err_network));
+                    }
+                }));
     }
 
     public void updateUserProfile() {

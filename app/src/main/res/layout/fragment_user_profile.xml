@@ -114,5 +114,15 @@
             android:padding="12dp"
             android:text="@string/btn_change_password" />
 
+        <!-- Google Play: an account made in the app can be deleted in the app -->
+        <Button
+            android:id="@+id/btn_delete_account"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="@string/btn_delete_account"
+            android:textColor="@color/delete_account_red" />
+
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

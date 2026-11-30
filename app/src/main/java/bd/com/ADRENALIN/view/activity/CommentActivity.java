@@ -196,7 +196,9 @@ public class CommentActivity extends BaseActivity {
                         // Do Something
                         String res= "";
                         try {
-                            res = response.body().string();
+                            // An error status has no body, only an error body: reading body() crashed the app
+                            ResponseBody text = response.isSuccessful() ? response.body() : response.errorBody();
+                            res = text != null ? text.string() : "HTTP " + response.code();
                         } catch (IOException e) {
                             e.printStackTrace();
                             LOG.e("SamarukWebSocket","Upload Successfully Bur Error Response  "+e.getMessage());

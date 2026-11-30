@@ -146,6 +146,13 @@
     <string name="btn_register">Register</string>
     <string name="lbl_signup_privacy">By registering you agree to our Privacy Policy (tap to read it).</string>
     <string name="lbl_privacy_policy">Privacy policy</string>
+    <string name="btn_delete_account">Delete my account</string>
+    <string name="lbl_delete_account_title">Delete your account?</string>
+    <string name="lbl_delete_account_text">Your name, email, mobile number, address and password, your discussion comments and app reviews are deleted at once. Your exam results stay in the merit lists without your name, and payment records are kept for the accounts. This cannot be undone.\n\nEnter your password to confirm.</string>
+    <string name="hint_delete_account_password">Password</string>
+    <string name="btn_delete">Delete</string>
+    <string name="err_delete_account_password">Enter your password</string>
+    <string name="lbl_account_deleted">Your account has been deleted.</string>
     <string name="lbl_forgot_password">Forgot Password</string>
     <string name="lbl_forgot_password_link">Forgot password?</string>
     <string name="lbl_forgot_password_help">Enter the email address or phone number of your account. A verification code will be sent to you by email or SMS.</string>

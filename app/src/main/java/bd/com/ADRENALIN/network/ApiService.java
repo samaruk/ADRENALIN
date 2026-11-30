@@ -160,6 +160,10 @@ public interface ApiService {
     @POST("/User/ForgotPassword")
     Call<ResponseJson> forgotPassword(@Body Map<String, String> body);
 
+    /** Deletes the account of the signed-in student: {UserId, Password}. */
+    @POST("AccountDeletion/DeleteFromApp")
+    Call<ResponseJson> deleteAccount(@Body Map<String, String> body);
+
     @POST("/User/ResetPassword")
     Call<ResponseJson> resetPassword(@Body Map<String, String> body);
 
